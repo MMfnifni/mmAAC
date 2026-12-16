@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{52E99D6E-9795-4EF3-8CA5-1CE50000ACD2}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>mmAAC</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>mmAAC.Stream</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset Condition="'$(VisualStudioVersion)' == '17.0'">v143</PlatformToolset>
+    <PlatformToolset Condition="'$(VisualStudioVersion)' == '18.0'">v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)' == 'Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)' == 'Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(MSBuildProjectDirectory)\build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\build\obj\stream\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <Import Project="mmAAC.props" />
+  <ItemGroup>
+    <ClCompile Include="src\aac_bits.cpp" />
+    <ClCompile Include="src\aac_tables.cpp" />
+    <ClCompile Include="src\analysis.cpp" />
+    <ClCompile Include="src\audio_config.cpp" />
+    <ClCompile Include="src\band_extension.cpp" />
+    <ClCompile Include="src\encoding_plan.cpp" />
+    <ClCompile Include="src\fourier.cpp" />
+    <ClCompile Include="src\frame_analysis.cpp" />
+    <ClCompile Include="src\stream_encoder.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\aac_bits.hpp" />
+    <ClInclude Include="src\aac_tables.hpp" />
+    <ClInclude Include="src\analysis.hpp" />
+    <ClInclude Include="src\audio_config.hpp" />
+    <ClInclude Include="src\band_extension.hpp" />
+    <ClInclude Include="src\fourier.hpp" />
+    <ClInclude Include="src\stream_encoder.hpp" />
+    <ClInclude Include="src\bit_writer.hpp" />
+    <ClInclude Include="src\encoding.hpp" />
+    <ClInclude Include="src\encoding_plan.hpp" />
+    <ClInclude Include="src\rate_control.hpp" />
+    <ClInclude Include="src\pcm_format.hpp" />
+    <ClInclude Include="src\frame_analysis.hpp" />
+    <ClInclude Include="src\frame_pipeline.hpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
